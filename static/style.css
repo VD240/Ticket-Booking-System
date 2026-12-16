@@ -1,0 +1,438 @@
+/* =========================================
+   FUTURISTIC CYBERPUNK CINEMA
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+/* GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #070b18;
+    --panel: rgba(17, 25, 48, 0.78);
+    --cyan: #00eaff;
+    --purple: #a855f7;
+    --green: #00e69a;
+    --red: #ff416c;
+    --yellow: #ffe45e;
+    --text: #eef5ff;
+    --muted: #9baac5;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(0, 234, 255, 0.12), transparent 35%),
+        radial-gradient(ellipse at 85% 35%, rgba(168, 85, 247, 0.12), transparent 35%),
+        var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    padding: 40px 15px;
+    background: rgba(9, 15, 33, 0.85);
+    border-bottom: 1px solid rgba(0, 234, 255, 0.3);
+    box-shadow: 0 5px 30px rgba(0, 234, 255, 0.08);
+}
+
+header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(22px, 5vw, 36px);
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--cyan);
+    text-shadow:
+        0 0 10px rgba(0, 234, 255, 0.8),
+        0 0 30px rgba(0, 234, 255, 0.3);
+    margin-bottom: 12px;
+}
+
+header p {
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 90%;
+    max-width: 950px;
+    margin: 40px auto;
+}
+
+/* GLASS PANELS */
+
+.booking-section,
+.history-section {
+    background: var(--panel);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(0, 234, 255, 0.18);
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 28px;
+    box-shadow:
+        0 0 25px rgba(0, 234, 255, 0.06),
+        inset 0 0 25px rgba(168, 85, 247, 0.035);
+    animation: fadeUp 0.8s ease both;
+}
+
+h2 {
+    font-family: 'Orbitron', sans-serif;
+    text-align: center;
+    font-size: 19px;
+    letter-spacing: 2px;
+    color: var(--cyan);
+    margin-bottom: 30px;
+    text-shadow: 0 0 12px rgba(0, 234, 255, 0.35);
+}
+
+/* CINEMA SCREEN */
+
+.screen {
+    width: 75%;
+    margin: 25px auto 55px;
+    padding: 17px;
+    text-align: center;
+    color: #07101d;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    letter-spacing: 4px;
+    background: linear-gradient(90deg, #00bfff, #a5ffff, #00bfff);
+    border-radius: 50% 50% 8px 8px;
+    box-shadow:
+        0 0 12px var(--cyan),
+        0 0 35px rgba(0, 234, 255, 0.5),
+        0 15px 45px rgba(0, 234, 255, 0.15);
+}
+
+/* SEAT LAYOUT */
+
+.seat-layout {
+    display: grid;
+    grid-template-columns: repeat(5, 48px);
+    justify-content: center;
+    gap: 17px;
+    margin-bottom: 35px;
+}
+
+/* SEATS */
+
+.seat {
+    width: 48px;
+    height: 43px;
+    border: 1px solid rgba(0, 255, 180, 0.6);
+    border-radius: 10px 10px 5px 5px;
+    cursor: pointer;
+    color: #ffffff;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    background: rgba(0, 230, 154, 0.2);
+    box-shadow: 0 0 12px rgba(0, 230, 154, 0.25);
+    transition: 0.25s ease;
+}
+
+.seat:hover {
+    transform: translateY(-5px) scale(1.08);
+    box-shadow: 0 0 22px var(--green);
+}
+
+/* SELECTED SEAT */
+
+.seat.selected {
+    background: var(--yellow);
+    color: #10131c;
+    border-color: var(--yellow);
+    box-shadow:
+        0 0 12px var(--yellow),
+        0 0 28px rgba(255, 228, 94, 0.65);
+    animation: seatPulse 1.5s infinite alternate;
+}
+
+/* BOOKED SEAT */
+
+.seat.booked {
+    background: rgba(255, 65, 108, 0.3);
+    border-color: var(--red);
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(255, 65, 108, 0.4);
+}
+
+.seat.booked:hover {
+    box-shadow: 0 0 20px var(--red);
+}
+
+/* LEGEND */
+
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+    color: var(--muted);
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.legend i {
+    width: 15px;
+    height: 15px;
+    border-radius: 4px;
+    display: inline-block;
+    box-shadow: 0 0 10px currentColor;
+}
+
+.available {
+    background: var(--green);
+    color: var(--green);
+}
+
+.selected {
+    background: var(--yellow);
+    color: var(--yellow);
+}
+
+.booked {
+    background: var(--red);
+    color: var(--red);
+}
+
+/* BOOKING CONTROLS */
+
+.booking-controls {
+    text-align: center;
+}
+
+#selectedSeat {
+    margin-bottom: 20px;
+    color: var(--cyan);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* GENERAL BUTTONS */
+
+button:not(.seat) {
+    padding: 13px 24px;
+    margin: 6px;
+    border: 1px solid var(--cyan);
+    border-radius: 8px;
+    background: rgba(0, 234, 255, 0.1);
+    color: var(--cyan);
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:not(.seat):hover:not(:disabled) {
+    background: var(--cyan);
+    color: #07101d;
+    box-shadow:
+        0 0 12px var(--cyan),
+        0 0 30px rgba(0, 234, 255, 0.4);
+    transform: translateY(-3px);
+}
+
+/* DISABLED BUTTONS */
+
+button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* MESSAGE */
+
+#message {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 10px currentColor;
+}
+
+/* BOOKING HISTORY */
+
+#historyList {
+    margin-top: 22px;
+    color: var(--muted);
+}
+
+.history-item {
+    padding: 15px;
+    margin-bottom: 10px;
+    background: rgba(0, 234, 255, 0.045);
+    border: 1px solid rgba(0, 234, 255, 0.16);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+    transition: 0.25s ease;
+}
+
+.history-item:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 0 12px rgba(0, 234, 255, 0.12);
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes seatPulse {
+    from {
+        box-shadow: 0 0 10px var(--yellow);
+    }
+    to {
+        box-shadow: 0 0 25px var(--yellow);
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 500px) {
+
+    .container {
+        width: 94%;
+        margin: 22px auto;
+    }
+
+    header {
+        padding: 30px 12px;
+    }
+
+    .booking-section,
+    .history-section {
+        padding: 20px 12px;
+        border-radius: 14px;
+    }
+
+    .seat-layout {
+        grid-template-columns: repeat(5, 38px);
+        gap: 11px;
+    }
+
+    .seat {
+        width: 38px;
+        height: 36px;
+        font-size: 12px;
+    }
+
+    .screen {
+        width: 85%;
+        margin-bottom: 40px;
+    }
+
+    .legend {
+        gap: 14px;
+        font-size: 13px;
+    }
+
+    button:not(.seat) {
+        padding: 11px 13px;
+        font-size: 12px;
+    }
+
+    h2 {
+        font-size: 16px;
+    }
+}
+
+/* REDUCE MOTION FOR ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* BOOKING CONFIRMATION MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+	.modal-content {
+	    width: 100%;
+	    max-width: 400px;
+	    padding: 30px;
+	    text-align: center;
+	    background: #191e2b;
+	    border: 1px solid #00e5ff;
+	    border-radius: 15px;
+	    box-shadow: 0 0 25px rgba(0, 229, 255, 0.3);
+	}
+
+	.modal-content h2 {
+	    color: #00e5ff;
+	    margin-bottom: 20px;
+	    font-family: 'Orbitron', sans-serif;
+	}
+
+	.modal-content p {
+	    margin-bottom: 18px;
+	    color: white;
+	}
+
+	.modal-buttons {
+	    display: flex;
+	    justify-content: center;
+	    gap: 15px;
+	    margin-top: 25px;
+	}
+
+	.modal-buttons button {
+	    padding: 12px 20px;
+	    border: none;
+	    border-radius: 8px;
+	    cursor: pointer;
+	    font-weight: bold;
+	}
+
+	#confirmBookingBtn {
+	    background: #00e5ff;
+	    color: #10131c;
+	}
+
+	#closeModalBtn {
+	    background: #e05252;
+	    color: white;
+	}

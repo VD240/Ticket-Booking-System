@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Movie Ticket Booking</h1>
+        <p>Select your seat and book your ticket</p>
+    </header>
+
+    <main class="container">
+
+        <section class="booking-section">
+
+            <h2>Select Your Seats</h2>
+
+            <div class="screen">
+                SCREEN
+            </div>
+
+            <div class="seat-layout" id="seatLayout">
+                <!-- Seats will be displayed using JavaScript -->
+            </div>
+
+            <div class="legend">
+                <span><i class="available"></i> Available</span>
+                <span><i class="selected"></i> Selected</span>
+                <span><i class="booked"></i> Booked</span>
+            </div>
+
+            <div class="booking-controls">
+                <p id="selectedSeat">No seat selected</p>
+
+                <button id="bookBtn">Book Seat</button>
+                <button id="cancelBtn">Cancel Seat</button>
+            </div>
+
+            <p id="message"></p>
+			<!-- Booking Confirmation Popup -->
+			<div id="bookingModal" class="modal">
+			    <div class="modal-content">
+			        <h2>CONFIRM BOOKING</h2>
+
+			        <p id="confirmSeatText"></p>
+
+			        <p>Are you sure you want to book this seat?</p>
+
+			        <div class="modal-buttons">
+			            <button id="confirmBookingBtn">CONFIRM</button>
+			            <button id="closeModalBtn">CANCEL</button>
+			        </div>
+			    </div>
+			</div>
+
+        </section>
+
+        <section class="history-section">
+            <h2>Booking History</h2>
+
+            <button id="historyBtn">View Booking History</button>
+			<button id="clearHistoryBtn">ClearHistory</button>
+			
+
+            <div id="historyList"></div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
