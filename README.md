@@ -61,8 +61,9 @@ How to Run
 
 Project Purpose
 
-This project demonstrates REST API development, database integration, frontend-backend communication, CRUD operations, exception handling, and responsive web design.## Application Screenshots
+This project demonstrates REST API development, database integration, frontend-backend communication, CRUD operations, exception handling, and responsive web design.
 
+## Application Screenshots
 ### Home Page
 ![Home Page](home.png)
 
